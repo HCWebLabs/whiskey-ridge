@@ -1,0 +1,3508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whiskey Ridge - Country Rock Band from Nashville. High-energy performances blending traditional country with rock edge.">
+  <meta name="theme-color" content="#1a1f3a">
+  
+  <title>Whiskey Ridge | Country Rock Band</title>
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       CSS RESET & BASE
+       ========================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      /* Color Palette - OKLCH - Midnight Blue & Electric Orange */
+      --color-bg-dark: oklch(18% 0.04 250);
+      --color-bg-medium: oklch(25% 0.05 250);
+      --color-accent-primary: oklch(72% 0.20 45);
+      --color-accent-gold: oklch(75% 0.18 45);
+      --color-accent-cyan: oklch(70% 0.15 220);
+      --color-text-light: oklch(96% 0.01 250);
+      --color-text-muted: oklch(70% 0.03 250);
+      --color-border: oklch(35% 0.06 250);
+      
+      /* Typography */
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Montserrat', system-ui, sans-serif;
+      
+      /* Spacing Scale */
+      --space-xs: clamp(0.5rem, 2vw, 0.75rem);
+      --space-sm: clamp(0.75rem, 3vw, 1rem);
+      --space-md: clamp(1rem, 4vw, 1.5rem);
+      --space-lg: clamp(1.5rem, 5vw, 2.5rem);
+      --space-xl: clamp(2rem, 7vw, 4rem);
+      --space-2xl: clamp(3rem, 10vw, 6rem);
+      
+      /* Layout */
+      --max-width: 1440px;
+      --header-height: 4rem;
+      
+      /* Transitions */
+      --transition-smooth: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+      --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--color-text-light);
+      background-color: var(--color-bg-dark);
+      overflow-x: hidden;
+    }
+    
+    .page-wrapper {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* View Transitions API */
+    @supports (view-transition-name: none) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.4s;
+      }
+    }
+    
+    /* ==========================================
+       HEADER & NAVIGATION
+       ========================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: linear-gradient(180deg, var(--color-bg-dark) 0%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color var(--transition-smooth);
+    }
+    
+    .site-header.scrolled {
+      background-color: var(--color-bg-dark);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .header-container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--header-height);
+      gap: var(--space-md);
+    }
+    
+    .site-logo {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      letter-spacing: 0.05em;
+      color: var(--color-accent-gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform var(--transition-smooth);
+    }
+    
+    .site-logo:hover,
+    .site-logo:focus-visible {
+      transform: scale(1.05);
+    }
+    
+    .site-logo:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 2px solid var(--color-accent-gold);
+      color: var(--color-accent-gold);
+      padding: 0.5rem 0.75rem;
+      font-size: 1.25rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all var(--transition-smooth);
+    }
+    
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      transform: scale(1.1);
+    }
+    
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+    }
+    
+    .main-nav ul {
+      display: flex;
+      list-style: none;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    
+    .main-nav a {
+      color: var(--color-text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(0.875rem, 2vw, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: all var(--transition-smooth);
+      position: relative;
+    }
+    
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 80%;
+      height: 2px;
+      background: var(--color-accent-gold);
+      transition: transform var(--transition-smooth);
+    }
+    
+    .main-nav a:hover::after,
+    .main-nav a:focus-visible::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+    
+    .main-nav a:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+      background: var(--color-bg-medium);
+    }
+    
+    /* Mobile Navigation */
+    @media (max-width: 767px) {
+      .nav-toggle {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: var(--color-bg-dark);
+        border-top: 1px solid var(--color-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition-smooth);
+      }
+      
+      .main-nav.active {
+        max-height: 100vh;
+        max-height: 100svh;
+      }
+      
+      .main-nav ul {
+        flex-direction: column;
+        padding: var(--space-lg);
+        gap: var(--space-sm);
+      }
+      
+      .main-nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: var(--space-sm);
+      }
+    }
+    
+    /* ==========================================
+       HERO SECTION
+       ========================================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block: var(--space-2xl);
+      padding-inline: var(--space-md);
+      overflow: hidden;
+      background: linear-gradient(135deg, oklch(15% 0.06 260) 0%, oklch(20% 0.08 240) 100%);
+    }
+    
+    /* Hero Background Video/Image */
+    .hero-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      transform: scale(1.1);
+      transition: transform 0.1s ease-out;
+    }
+    
+    .hero-background-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+    }
+    
+    .hero-background-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .hero-background-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      animation: kenBurns 20s ease-in-out infinite alternate;
+    }
+    
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.1);
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .hero-background-image img {
+        animation: none;
+      }
+    }
+    
+    /* Overlay for text readability */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at center, transparent 0%, rgba(15, 20, 35, 0.4) 100%),
+        linear-gradient(
+          135deg,
+          rgba(20, 25, 45, 0.85) 0%,
+          rgba(25, 30, 50, 0.75) 50%,
+          rgba(30, 35, 55, 0.85) 100%
+        );
+      z-index: 1;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L50 30 M40 20 L60 20 M45 15 Q50 10 55 15" stroke="rgba(255,140,50,0.05)" fill="none" stroke-width="2"/></svg>'),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+      background-size: 100px 100px, auto;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 2;
+    }
+    
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 150%;
+      background: radial-gradient(ellipse, rgba(255, 140, 50, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      animation: heroGlow 10s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+    
+    @keyframes heroGlow {
+      from {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+      }
+      to {
+        transform: translate(-10%, 5%) scale(1.1);
+        opacity: 0.8;
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .hero-section::after {
+        animation: none;
+        opacity: 0.6;
+      }
+      
+      .hero-background-video {
+        display: none;
+      }
+    }
+    
+    /* On mobile, hide video for performance and show image instead */
+    @media (max-width: 767px) {
+      .hero-background-video {
+        display: none;
+      }
+      
+      .hero-background-image {
+        display: block;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .hero-background-image {
+        display: none;
+      }
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 900px;
+      animation: fadeInUp 1s cubic-bezier(0.4, 0.0, 0.2, 1) both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-icon {
+      font-size: clamp(3rem, 10vw, 5rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-md);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 12vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero-subtitle {
+      font-size: clamp(1.125rem, 3vw, 1.5rem);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xl);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    .hero-cta {
+      display: inline-flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: all var(--transition-smooth);
+      cursor: pointer;
+      border: 2px solid transparent;
+      min-width: 44px;
+      min-height: 44px;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border-color: var(--color-accent-gold);
+    }
+    
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: transparent;
+      color: var(--color-accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(255, 140, 50, 0.3);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text-light);
+      border-color: var(--color-text-light);
+    }
+    
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: var(--color-text-light);
+      color: var(--color-bg-dark);
+      transform: translateY(-2px);
+    }
+    
+    .btn:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+    }
+    
+    /* Sound Toggle Button */
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: var(--space-md);
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      border-radius: 25px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      min-height: 44px;
+    }
+    
+    .sound-toggle:hover {
+      color: var(--color-text-light);
+      border-color: var(--color-text-muted);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .sound-toggle:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+      border-color: var(--color-accent-gold);
+    }
+    
+    .sound-toggle[aria-pressed="true"] {
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border-color: var(--color-accent-gold);
+    }
+    
+    .sound-toggle[aria-pressed="true"]:hover {
+      background: var(--color-accent-primary);
+      border-color: var(--color-accent-primary);
+    }
+    
+    .sound-toggle i {
+      font-size: 1rem;
+    }
+    
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: var(--space-lg);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    .scroll-indicator:hover,
+    .scroll-indicator:focus-visible {
+      color: var(--color-accent-gold);
+      transform: translateX(-50%) translateY(-4px);
+    }
+    
+    .scroll-indicator:focus-visible {
+      outline: 2px solid var(--color-accent-gold);
+      outline-offset: 8px;
+      border-radius: 4px;
+    }
+    
+    .scroll-indicator i {
+      font-size: 1.5rem;
+      animation: bounceArrow 2s ease-in-out infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-8px);
+      }
+    }
+    
+    @keyframes bounceArrow {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-indicator {
+        animation: none;
+      }
+      
+      .scroll-indicator i {
+        animation: none;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .scroll-indicator {
+        display: none;
+      }
+    }
+    
+    /* ==========================================
+       SECTIONS
+       ========================================== */
+    .section {
+      padding-block: var(--space-2xl);
+      padding-inline: var(--space-md);
+    }
+    
+    .section-container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+    
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      letter-spacing: 0.05em;
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .section-subtitle {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    
+    /* About Section */
+    .about-section {
+      background: linear-gradient(180deg, var(--color-bg-medium) 0%, oklch(22% 0.06 255) 100%);
+    }
+    
+    .about-content {
+      display: grid;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    
+    .about-image {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--color-bg-dark);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+    }
+    
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-md);
+    }
+    
+    .about-text p {
+      margin-bottom: var(--space-md);
+      line-height: 1.8;
+    }
+    
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: var(--space-md);
+      background: var(--color-bg-dark);
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+    }
+    
+    .stat-icon {
+      font-size: 2rem;
+      color: var(--color-accent-cyan);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .stat-number {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--color-accent-gold);
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Tour Section */
+    .tour-section {
+      background: var(--color-bg-dark);
+    }
+    
+    .tour-dates {
+      display: grid;
+      gap: var(--space-md);
+    }
+    
+    .tour-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--color-bg-medium);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      transition: all var(--transition-smooth);
+    }
+    
+    .tour-item:hover {
+      border-color: var(--color-accent-gold);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .tour-info h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      color: var(--color-accent-gold);
+      margin-bottom: 0.25rem;
+    }
+    
+    .tour-details {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    
+    .tour-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Music Section */
+    .music-section {
+      background: var(--color-bg-medium);
+    }
+    
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .music-card {
+      background: var(--color-bg-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-smooth);
+    }
+    
+    .music-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      border-color: var(--color-accent-cyan);
+    }
+    
+    .music-card-image {
+      aspect-ratio: 1;
+      background: var(--color-bg-medium);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .music-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+    
+    .music-card:hover .music-card-image img {
+      transform: scale(1.05);
+    }
+    
+    .music-card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+    }
+    
+    .music-card-content {
+      padding: var(--space-md);
+    }
+    
+    .music-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-accent-gold);
+      margin-bottom: 0.5rem;
+    }
+    
+    .music-card p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    
+    .music-links {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    
+    .music-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-bg-medium);
+      color: var(--color-text-light);
+      text-decoration: none;
+      transition: all var(--transition-smooth);
+      border: 1px solid var(--color-border);
+    }
+    
+    .music-link:hover,
+    .music-link:focus-visible {
+      background: var(--color-accent-cyan);
+      color: var(--color-bg-dark);
+      transform: scale(1.1);
+      border-color: var(--color-accent-cyan);
+    }
+    
+    .music-link:focus-visible {
+      outline: 2px solid var(--color-accent-gold);
+      outline-offset: 4px;
+    }
+    
+    /* Video Section */
+    .video-section {
+      background: var(--color-bg-dark);
+    }
+    
+    .featured-video {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .video-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--color-bg-medium);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .video-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .video-player:focus-within {
+      outline: 3px solid var(--color-accent-gold);
+      outline-offset: 4px;
+    }
+    
+    .video-info {
+      margin-top: var(--space-md);
+      text-align: center;
+    }
+    
+    .video-info h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .video-info p {
+      color: var(--color-text-muted);
+      max-width: 800px;
+      margin-inline: auto;
+    }
+    
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .video-card {
+      background: var(--color-bg-medium);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-smooth);
+      cursor: pointer;
+    }
+    
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      border-color: var(--color-accent-cyan);
+    }
+    
+    .video-thumbnail {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--color-bg-dark);
+    }
+    
+    .video-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+    
+    .video-card:hover .video-thumbnail img {
+      transform: scale(1.05);
+    }
+    
+    .video-play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 140, 50, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--color-bg-dark);
+      transition: all var(--transition-smooth);
+      pointer-events: none;
+    }
+    
+    .video-card:hover .video-play-icon {
+      background: var(--color-accent-gold);
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+    
+    .video-card-content {
+      padding: var(--space-md);
+    }
+    
+    .video-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--color-accent-gold);
+      margin-bottom: 0.5rem;
+    }
+    
+    .video-card p {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+    
+    /* Gallery Section */
+    .gallery-section {
+      background: var(--color-bg-medium);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-md);
+    }
+    
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--color-bg-dark);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-md);
+      opacity: 0;
+      transition: opacity var(--transition-smooth);
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-caption {
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    
+    .gallery-item:focus-visible {
+      outline: 3px solid var(--color-accent-gold);
+      outline-offset: 4px;
+    }
+    
+    /* News Section */
+    .news-section {
+      background: var(--color-bg-dark);
+    }
+    
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .news-card {
+      background: var(--color-bg-medium);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      border-color: var(--color-accent-gold);
+    }
+    
+    .news-card-image {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--color-bg-dark);
+    }
+    
+    .news-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+    
+    .news-card:hover .news-card-image img {
+      transform: scale(1.05);
+    }
+    
+    .news-card-content {
+      padding: var(--space-md);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .news-meta {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    
+    .news-date {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .news-category {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      background: var(--color-bg-dark);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-accent-gold);
+      font-weight: 600;
+    }
+    
+    .news-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+      line-height: 1.2;
+    }
+    
+    .news-card p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+      flex-grow: 1;
+    }
+    
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all var(--transition-smooth);
+      align-self: flex-start;
+    }
+    
+    .news-link:hover,
+    .news-link:focus-visible {
+      color: var(--color-accent-gold);
+      gap: 0.75rem;
+    }
+    
+    .news-link:focus-visible {
+      outline: 2px solid var(--color-accent-gold);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    
+    /* Audio Player Widget */
+    .audio-player-section {
+      background: var(--color-bg-medium);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audio-player-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-gold), transparent);
+    }
+    
+    .audio-player-container {
+      max-width: 900px;
+      margin-inline: auto;
+    }
+    
+    .audio-player-wrapper {
+      background: var(--color-bg-dark);
+      border-radius: 12px;
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .audio-player-header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    
+    .audio-player-header h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .audio-player-header p {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+    
+    .audio-player {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    
+    .audio-track {
+      background: var(--color-bg-medium);
+      border-radius: 8px;
+      padding: var(--space-md);
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-smooth);
+    }
+    
+    .audio-track:hover {
+      border-color: var(--color-accent-primary);
+      background: var(--color-bg-dark);
+    }
+    
+    .audio-track-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .audio-track-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--color-accent-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--color-bg-dark);
+      flex-shrink: 0;
+    }
+    
+    .audio-track-details {
+      flex-grow: 1;
+    }
+    
+    .audio-track-title {
+      font-weight: 700;
+      color: var(--color-text-light);
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+    
+    .audio-track-duration {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    
+    .audio-track audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 4px;
+    }
+    
+    /* Custom audio player styling */
+    audio::-webkit-media-controls-panel {
+      background-color: var(--color-bg-dark);
+    }
+    
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-pause-button {
+      background-color: var(--color-accent-gold);
+      border-radius: 50%;
+    }
+    
+    .audio-cta {
+      text-align: center;
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+    }
+    
+    .audio-cta p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    
+    .streaming-links {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .streaming-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--color-bg-medium);
+      color: var(--color-text-light);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-smooth);
+      min-height: 44px;
+    }
+    
+    .streaming-link:hover,
+    .streaming-link:focus-visible {
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border-color: var(--color-accent-gold);
+      transform: translateY(-2px);
+    }
+    
+    .streaming-link:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 4px;
+    }
+    
+    /* ==========================================
+       FOOTER
+       ========================================== */
+    .site-footer {
+      position: relative;
+      background: var(--color-bg-dark);
+      border-top: 1px solid var(--color-border);
+      padding-block: var(--space-2xl);
+      padding-inline: var(--space-md);
+      overflow: hidden;
+    }
+    
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-accent-cyan) 25%,
+        var(--color-accent-gold) 50%,
+        var(--color-accent-cyan) 75%,
+        transparent 100%
+      );
+      z-index: 3;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    
+    @keyframes shimmer {
+      0%, 100% {
+        opacity: 0.5;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .site-footer::before {
+        animation: none;
+        opacity: 0.7;
+      }
+    }
+    
+    /* Footer Background Image */
+    .footer-background {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    
+    .footer-background img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+      filter: grayscale(40%);
+      animation: footerZoom 30s ease-in-out infinite alternate;
+    }
+    
+    @keyframes footerZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.05);
+      }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .footer-background img {
+        animation: none;
+      }
+    }
+    
+    .footer-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 20px,
+          rgba(255, 140, 50, 0.02) 20px,
+          rgba(255, 140, 50, 0.02) 40px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(20, 25, 45, 0.95) 0%,
+          rgba(15, 20, 35, 0.98) 100%
+        );
+      z-index: 1;
+    }
+    
+    .footer-container {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      display: grid;
+      gap: var(--space-xl);
+    }
+    
+    .footer-main {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    
+    .footer-brand {
+      text-align: center;
+    }
+    
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      letter-spacing: 0.05em;
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+      text-shadow: 0 2px 10px rgba(255, 140, 50, 0.3);
+    }
+    
+    .footer-tagline {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      margin-bottom: var(--space-md);
+      letter-spacing: 0.05em;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--color-bg-medium);
+      color: var(--color-text-light);
+      text-decoration: none;
+      font-size: 1.25rem;
+      transition: all var(--transition-smooth);
+      border: 2px solid var(--color-border);
+    }
+    
+    .social-link:hover,
+    .social-link:focus-visible {
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border-color: var(--color-accent-gold);
+      transform: translateY(-4px) scale(1.1);
+    }
+    
+    .social-link:focus-visible {
+      outline: 2px solid var(--color-accent-cyan);
+      outline-offset: 4px;
+    }
+    
+    /* Newsletter Signup */
+    .footer-newsletter {
+      background: var(--color-bg-medium);
+      padding: var(--space-lg);
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      text-align: center;
+    }
+    
+    .footer-newsletter h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .footer-newsletter p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-md);
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: var(--space-sm);
+      max-width: 500px;
+      margin-inline: auto;
+      flex-wrap: wrap;
+    }
+    
+    .newsletter-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 1.5rem;
+      background: var(--color-bg-dark);
+      border: 2px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: all var(--transition-smooth);
+    }
+    
+    .newsletter-input:focus {
+      outline: none;
+      border-color: var(--color-accent-gold);
+      box-shadow: 0 0 0 3px rgba(255, 140, 50, 0.1);
+    }
+    
+    .newsletter-input::placeholder {
+      color: var(--color-text-muted);
+    }
+    
+    .newsletter-submit {
+      padding: 1rem 2rem;
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      min-height: 44px;
+    }
+    
+    .newsletter-submit:hover,
+    .newsletter-submit:focus-visible {
+      background: var(--color-accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 140, 50, 0.3);
+    }
+    
+    .newsletter-submit:focus-visible {
+      outline: 2px solid var(--color-accent-cyan);
+      outline-offset: 4px;
+    }
+    
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .footer-section h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0.05em;
+    }
+    
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .footer-links a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: all var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--color-accent-gold);
+      transform: translateX(4px);
+    }
+    
+    .footer-links a:focus-visible {
+      outline: 2px solid var(--color-accent-cyan);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    
+    /* Footer Contact Info */
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--color-text-muted);
+    }
+    
+    .contact-item i {
+      color: var(--color-accent-cyan);
+      font-size: 1.25rem;
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+    
+    .contact-item a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color var(--transition-smooth);
+    }
+    
+    .contact-item a:hover,
+    .contact-item a:focus-visible {
+      color: var(--color-accent-gold);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .footer-bottom p {
+      margin: 0;
+    }
+    
+    .footer-legal {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .footer-legal a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color var(--transition-smooth);
+    }
+    
+    .footer-legal a:hover,
+    .footer-legal a:focus-visible {
+      color: var(--color-accent-gold);
+    }
+    
+    /* ==========================================
+       SCROLL TO TOP BUTTON
+       ========================================== */
+    .scroll-to-top {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.8);
+      transition: all var(--transition-smooth);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+    
+    .scroll-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+    
+    .scroll-to-top:hover,
+    .scroll-to-top:focus-visible {
+      background: var(--color-accent-primary);
+      transform: scale(1.1) translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    }
+    
+    .scroll-to-top:focus-visible {
+      outline: 2px solid var(--color-text-light);
+      outline-offset: 4px;
+    }
+    
+    .scroll-to-top:active {
+      transform: scale(0.95);
+    }
+    
+    /* ==========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================== */
+    @media (min-width: 768px) {
+      .about-content {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .footer-nav {
+        text-align: left;
+      }
+      
+      .footer-brand {
+        text-align: left;
+      }
+      
+      .social-links {
+        justify-content: flex-start;
+      }
+      
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+      
+      .newsletter-form {
+        flex-wrap: nowrap;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      :root {
+        --header-height: 5rem;
+      }
+      
+      .tour-item {
+        grid-template-columns: auto 1fr auto;
+      }
+      
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: var(--space-2xl);
+      }
+      
+      .footer-brand {
+        text-align: center;
+      }
+      
+      .social-links {
+        justify-content: center;
+      }
+    }
+    
+    /* ==========================================
+       SCROLL-DRIVEN ANIMATIONS
+       ========================================== */
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .section {
+          animation: fadeInScroll linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 30%;
+        }
+        
+        @keyframes fadeInScroll {
+          from {
+            opacity: 0;
+            transform: translateY(40px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    }
+    
+    /* ==========================================
+       HIGH CONTRAST & FORCED COLORS
+       ========================================== */
+    @media (prefers-contrast: high) {
+      :root {
+        --color-accent-primary: oklch(75% 0.22 45);
+        --color-accent-gold: oklch(78% 0.20 45);
+      }
+      
+      .btn,
+      .social-link,
+      .music-link {
+        border-width: 3px;
+      }
+    }
+    
+    @media (forced-colors: active) {
+      .hero-section::before {
+        display: none;
+      }
+    }
+    
+    /* ==========================================
+       PRINT STYLES
+       ========================================== */
+    @media print {
+      .site-header,
+      .scroll-to-top,
+      .hero-cta,
+      .music-links,
+      .hero-background,
+      .hero-overlay,
+      .scroll-indicator,
+      .footer-background,
+      .footer-overlay,
+      .footer-newsletter,
+      .social-links {
+        display: none;
+      }
+      
+      body {
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="page-wrapper">
+  
+  <!-- Site Header -->
+  <header class="site-header" role="banner">
+    <div class="header-container">
+      <a href="#hero" class="site-logo" aria-label="Whiskey Ridge Home">
+        <i class="fa-solid fa-guitar" aria-hidden="true"></i>
+        <span>Whiskey Ridge</span>
+      </a>
+      
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-navigation" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      
+      <nav class="main-nav" id="main-navigation" role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#tour">Tour</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <!-- Hero Background Video (with image fallback) -->
+    <div class="hero-background">
+      <!-- Background Video (autoplay muted for browser compatibility) -->
+      <video 
+        class="hero-background-video"
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        poster="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=1080&fit=crop&q=80"
+        aria-hidden="true">
+        <source 
+          src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" 
+          type="video/mp4">
+        <!-- Fallback image if video doesn't load -->
+        <div class="hero-background-image">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=1080&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=1080&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=1080&fit=crop&q=80" 
+              alt=""
+              width="1920"
+              height="1080"
+              fetchpriority="high">
+          </picture>
+        </div>
+      </video>
+    </div>
+    
+    <!-- Overlay for text readability -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+    
+    <div class="hero-content">
+      <div class="hero-icon" aria-hidden="true">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <h1 class="hero-title">Whiskey Ridge</h1>
+      <p class="hero-subtitle">Country Rock from Nashville</p>
+      <div class="hero-cta">
+        <a href="#tour" class="btn btn-primary">
+          <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+          <span>Get Tickets</span>
+        </a>
+        <a href="#music" class="btn btn-secondary">
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+          <span>Listen Now</span>
+        </a>
+      </div>
+      
+      <!-- Optional: Sound Toggle Button (user-initiated) -->
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound effects" aria-pressed="false" type="button">
+        <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
+        <span class="sound-toggle-text">Enable Sound</span>
+      </button>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to content">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+  
+  <!-- About Section -->
+  <section class="about-section section" id="about">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">About The Band</h2>
+        <p class="section-subtitle">High-energy performances blending traditional country soul with rock edge</p>
+      </header>
+      
+      <div class="about-content">
+        <div class="about-image">
+          <picture>
+            <source 
+              type="image/avif" 
+              srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=450&fit=crop&q=80&fm=avif 800w,
+                      https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&h=675&fit=crop&q=80&fm=avif 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw">
+            <source 
+              type="image/webp" 
+              srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=450&fit=crop&q=80&fm=webp 800w,
+                      https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&h=675&fit=crop&q=80&fm=webp 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw">
+            <img 
+              src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=450&fit=crop&q=80" 
+              alt="Whiskey Ridge band performing on stage with guitars and dramatic stage lighting"
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </div>
+        
+        <div class="about-text">
+          <h3>Born in the Heart of Tennessee</h3>
+          <p>Whiskey Ridge brings the raw energy of classic rock and the storytelling tradition of country music together in a sound that's uniquely ours. Formed in Nashville's honky-tonk district, we've spent years perfecting our craft in smoky bars and packed venues across the South.</p>
+          <p>Our music tells stories of heartbreak, hard work, and good times, backed by driving guitar riffs and harmonies that'll raise the hairs on your neck. Whether you're a country purist or a rock devotee, our shows deliver an unforgettable experience.</p>
+          
+          <div class="about-stats">
+            <div class="stat-item">
+              <i class="fa-solid fa-users stat-icon" aria-hidden="true"></i>
+              <span class="stat-number">150+</span>
+              <span class="stat-label">Shows</span>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-compact-disc stat-icon" aria-hidden="true"></i>
+              <span class="stat-number">3</span>
+              <span class="stat-label">Albums</span>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-trophy stat-icon" aria-hidden="true"></i>
+              <span class="stat-number">5</span>
+              <span class="stat-label">Awards</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Tour Section -->
+  <section class="tour-section section" id="tour">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">Upcoming Shows</h2>
+        <p class="section-subtitle">Catch us live at a venue near you</p>
+      </header>
+      
+      <div class="tour-dates">
+        <article class="tour-item">
+          <div class="tour-info">
+            <h3>The Bluebird Cafe</h3>
+            <div class="tour-details">
+              <span class="tour-detail">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <span>Nov 15, 2025</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Nashville, TN</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <span>8:00 PM</span>
+              </span>
+            </div>
+          </div>
+          <a href="#tickets" class="btn btn-primary">
+            <span>Tickets</span>
+          </a>
+        </article>
+        
+        <article class="tour-item">
+          <div class="tour-info">
+            <h3>Red Rocks Amphitheatre</h3>
+            <div class="tour-details">
+              <span class="tour-detail">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <span>Nov 22, 2025</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Morrison, CO</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <span>7:30 PM</span>
+              </span>
+            </div>
+          </div>
+          <a href="#tickets" class="btn btn-primary">
+            <span>Tickets</span>
+          </a>
+        </article>
+        
+        <article class="tour-item">
+          <div class="tour-info">
+            <h3>The Ryman Auditorium</h3>
+            <div class="tour-details">
+              <span class="tour-detail">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <span>Dec 5, 2025</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Nashville, TN</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <span>8:00 PM</span>
+              </span>
+            </div>
+          </div>
+          <a href="#tickets" class="btn btn-primary">
+            <span>Tickets</span>
+          </a>
+        </article>
+        
+        <article class="tour-item">
+          <div class="tour-info">
+            <h3>Austin City Limits Live</h3>
+            <div class="tour-details">
+              <span class="tour-detail">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <span>Dec 12, 2025</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Austin, TX</span>
+              </span>
+              <span class="tour-detail">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <span>9:00 PM</span>
+              </span>
+            </div>
+          </div>
+          <a href="#tickets" class="btn btn-primary">
+            <span>Tickets</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Music Section -->
+  <section class="music-section section" id="music">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">Our Music</h2>
+        <p class="section-subtitle">Stream our latest releases on your favorite platform</p>
+      </header>
+      
+      <div class="music-grid">
+        <article class="music-card">
+          <div class="music-card-image">
+            <picture>
+              <source 
+                type="image/avif" 
+                srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=600&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=600&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=600&fit=crop&q=80" 
+                alt="Dusty Roads album cover featuring a vintage microphone"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="music-card-content">
+            <h3>Dusty Roads</h3>
+            <p>Our latest album featuring 12 original tracks that capture the spirit of the American South.</p>
+            <div class="music-links">
+              <a href="#spotify" class="music-link" aria-label="Listen on Spotify">
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+              </a>
+              <a href="#apple" class="music-link" aria-label="Listen on Apple Music">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              </a>
+              <a href="#youtube" class="music-link" aria-label="Watch on YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="music-card">
+          <div class="music-card-image">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=600&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=600&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=600&fit=crop&q=80" 
+                alt="Thunder & Whiskey album cover with vintage audio equipment"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="music-card-content">
+            <h3>Thunder & Whiskey</h3>
+            <p>High-octane rock with a country heart. Our breakthrough album that put us on the map.</p>
+            <div class="music-links">
+              <a href="#spotify" class="music-link" aria-label="Listen on Spotify">
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+              </a>
+              <a href="#apple" class="music-link" aria-label="Listen on Apple Music">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              </a>
+              <a href="#youtube" class="music-link" aria-label="Watch on YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="music-card">
+          <div class="music-card-image">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=600&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=600&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=600&fit=crop&q=80" 
+                alt="Backroads & Honky Tonks album cover with guitars"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="music-card-content">
+            <h3>Backroads & Honky Tonks</h3>
+            <p>Where it all began. Raw, honest, and straight from the heart of Nashville's music scene.</p>
+            <div class="music-links">
+              <a href="#spotify" class="music-link" aria-label="Listen on Spotify">
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+              </a>
+              <a href="#apple" class="music-link" aria-label="Listen on Apple Music">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              </a>
+              <a href="#youtube" class="music-link" aria-label="Watch on YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Video Section -->
+  <section class="video-section section" id="videos">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">Live Performances</h2>
+        <p class="section-subtitle">Experience the energy of Whiskey Ridge live on stage</p>
+      </header>
+      
+      <div class="featured-video">
+        <div class="video-player">
+          <video 
+            controls 
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1280&h=720&fit=crop&q=80"
+            width="1280"
+            height="720"
+            aria-label="Whiskey Ridge live performance at Red Rocks Amphitheatre">
+            <!-- Multiple source formats for maximum compatibility -->
+            <source 
+              src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" 
+              type="video/mp4; codecs=avc1.42E01E,mp4a.40.2">
+            <source 
+              src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" 
+              type="video/webm; codecs=vp9,opus">
+            
+            <!-- Captions/Subtitles -->
+            <track 
+              kind="captions" 
+              src="#" 
+              srclang="en" 
+              label="English Captions">
+            
+            <!-- Fallback message -->
+            <p>Your browser doesn't support HTML5 video. <a href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" download>Download the video</a> instead.</p>
+          </video>
+        </div>
+        <div class="video-info">
+          <h3>Full Show - Red Rocks 2024</h3>
+          <p>Our unforgettable performance at the legendary Red Rocks Amphitheatre. Watch the complete 90-minute set featuring hits from all three albums plus exclusive covers.</p>
+        </div>
+      </div>
+      
+      <div class="video-grid">
+        <article class="video-card" tabindex="0" role="button" aria-label="Play video: Dusty Roads - Official Music Video">
+          <div class="video-thumbnail">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&h=360&fit=crop&q=80" 
+                alt="Video thumbnail: Dusty Roads music video"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+            <div class="video-play-icon" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+          <div class="video-card-content">
+            <h3>Dusty Roads - Official Music Video</h3>
+            <p>Our latest single filmed on location in the Tennessee hills</p>
+          </div>
+        </article>
+        
+        <article class="video-card" tabindex="0" role="button" aria-label="Play video: Thunder & Whiskey - Live in Nashville">
+          <div class="video-thumbnail">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=640&h=360&fit=crop&q=80" 
+                alt="Video thumbnail: Thunder & Whiskey live performance"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+            <div class="video-play-icon" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+          <div class="video-card-content">
+            <h3>Thunder & Whiskey - Live in Nashville</h3>
+            <p>High-energy performance at The Ryman Auditorium</p>
+          </div>
+        </article>
+        
+        <article class="video-card" tabindex="0" role="button" aria-label="Play video: Behind the Scenes Documentary">
+          <div class="video-thumbnail">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=640&h=360&fit=crop&q=80" 
+                alt="Video thumbnail: Behind the scenes studio footage"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+            <div class="video-play-icon" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+          <div class="video-card-content">
+            <h3>Behind the Scenes - Making of Dusty Roads</h3>
+            <p>Exclusive studio footage from our latest recording sessions</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Gallery Section -->
+  <section class="gallery-section section" id="gallery">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-subtitle">Moments captured on and off the stage</p>
+      </header>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Band performing on stage">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=500&h=375&fit=crop&q=80" 
+              alt="Whiskey Ridge performing live with dramatic stage lighting"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Live at Red Rocks 2024</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Lead guitarist performing solo">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?w=500&h=375&fit=crop&q=80" 
+              alt="Lead guitarist performing energetic solo on stage"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Guitar Solo - Austin City Limits</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Band members backstage">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=500&h=375&fit=crop&q=80" 
+              alt="Band members relaxing backstage before show"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Backstage at The Bluebird</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Crowd at concert">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=500&h=375&fit=crop&q=80" 
+              alt="Energetic crowd at Whiskey Ridge concert"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Sold Out Show - Ryman Auditorium</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Recording studio session">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1519508234439-4f23643125c1?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1519508234439-4f23643125c1?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1519508234439-4f23643125c1?w=500&h=375&fit=crop&q=80" 
+              alt="Band in recording studio during album production"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Studio Sessions - Dusty Roads</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Acoustic performance">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=500&h=375&fit=crop&q=80" 
+              alt="Intimate acoustic performance at small venue"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Acoustic Set - Grand Ole Opry</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Festival performance">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500&h=375&fit=crop&q=80" 
+              alt="Large outdoor festival performance with sunset"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Bonnaroo Music Festival 2024</span>
+          </div>
+        </div>
+        
+        <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Meet and greet with fans">
+          <picture>
+            <source 
+              srcset="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&h=375&fit=crop&q=80&fm=avif"
+              type="image/avif">
+            <source 
+              srcset="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&h=375&fit=crop&q=80&fm=webp"
+              type="image/webp">
+            <img 
+              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&h=375&fit=crop&q=80" 
+              alt="Band members meeting fans after show"
+              width="500"
+              height="375"
+              loading="lazy"
+              decoding="async">
+          </picture>
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Meet & Greet - Nashville</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- News Section -->
+  <section class="news-section section" id="news">
+    <div class="section-container">
+      <header class="section-header">
+        <h2 class="section-title">Latest News</h2>
+        <p class="section-subtitle">Stay up to date with band announcements and updates</p>
+      </header>
+      
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-card-image">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=640&h=360&fit=crop&q=80" 
+                alt="New album Dusty Roads announcement"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="news-card-content">
+            <div class="news-meta">
+              <span class="news-date">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <time datetime="2025-10-15">Oct 15, 2025</time>
+              </span>
+              <span class="news-category">Album Release</span>
+            </div>
+            <h3>New Album "Dusty Roads" Out Now!</h3>
+            <p>We're thrilled to announce our latest album is available on all streaming platforms. Featuring 12 original tracks that capture the heart and soul of country rock.</p>
+            <a href="#album" class="news-link">
+              <span>Read More</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+        
+        <article class="news-card">
+          <div class="news-card-image">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=640&h=360&fit=crop&q=80" 
+                alt="Winter tour announcement"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="news-card-content">
+            <div class="news-meta">
+              <span class="news-date">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <time datetime="2025-10-20">Oct 20, 2025</time>
+              </span>
+              <span class="news-category">Tour News</span>
+            </div>
+            <h3>Winter 2025 Tour Dates Announced</h3>
+            <p>Join us for an unforgettable winter tour across the South! Tickets are now on sale for shows in Nashville, Austin, Denver, and more iconic venues.</p>
+            <a href="#tour" class="news-link">
+              <span>Read More</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+        
+        <article class="news-card">
+          <div class="news-card-image">
+            <picture>
+              <source 
+                srcset="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=640&h=360&fit=crop&q=80&fm=avif"
+                type="image/avif">
+              <source 
+                srcset="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=640&h=360&fit=crop&q=80&fm=webp"
+                type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=640&h=360&fit=crop&q=80" 
+                alt="Band wins Best Country Rock Album award"
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async">
+            </picture>
+          </div>
+          <div class="news-card-content">
+            <div class="news-meta">
+              <span class="news-date">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <time datetime="2025-09-28">Sep 28, 2025</time>
+              </span>
+              <span class="news-category">Awards</span>
+            </div>
+            <h3>Whiskey Ridge Wins Best Country Rock Album</h3>
+            <p>Thunder & Whiskey took home the award for Best Country Rock Album at the Nashville Music Awards! Thank you to all our fans for your incredible support.</p>
+            <a href="#awards" class="news-link">
+              <span>Read More</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Audio Player Section -->
+  <section class="audio-player-section section" id="listen">
+    <div class="section-container">
+      <div class="audio-player-container">
+        <div class="audio-player-wrapper">
+          <div class="audio-player-header">
+            <h3>Listen to Our Music</h3>
+            <p>Preview tracks from our latest albums</p>
+          </div>
+          
+          <div class="audio-player">
+            <div class="audio-track">
+              <div class="audio-track-info">
+                <div class="audio-track-icon">
+                  <i class="fa-solid fa-music" aria-hidden="true"></i>
+                </div>
+                <div class="audio-track-details">
+                  <div class="audio-track-title">Dusty Roads</div>
+                  <div class="audio-track-duration">From "Dusty Roads" Album • 3:45</div>
+                </div>
+              </div>
+              <audio 
+                controls 
+                preload="metadata"
+                aria-label="Audio player for Dusty Roads">
+                <source 
+                  src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" 
+                  type="audio/mpeg">
+                <p>Your browser doesn't support audio playback. <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" download>Download the track</a> instead.</p>
+              </audio>
+            </div>
+            
+            <div class="audio-track">
+              <div class="audio-track-info">
+                <div class="audio-track-icon">
+                  <i class="fa-solid fa-guitar" aria-hidden="true"></i>
+                </div>
+                <div class="audio-track-details">
+                  <div class="audio-track-title">Thunder & Whiskey</div>
+                  <div class="audio-track-duration">From "Thunder & Whiskey" Album • 4:12</div>
+                </div>
+              </div>
+              <audio 
+                controls 
+                preload="metadata"
+                aria-label="Audio player for Thunder & Whiskey">
+                <source 
+                  src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" 
+                  type="audio/mpeg">
+                <p>Your browser doesn't support audio playback. <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" download>Download the track</a> instead.</p>
+              </audio>
+            </div>
+            
+            <div class="audio-track">
+              <div class="audio-track-info">
+                <div class="audio-track-icon">
+                  <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                </div>
+                <div class="audio-track-details">
+                  <div class="audio-track-title">Backroads Revival</div>
+                  <div class="audio-track-duration">From "Backroads & Honky Tonks" Album • 3:28</div>
+                </div>
+              </div>
+              <audio 
+                controls 
+                preload="metadata"
+                aria-label="Audio player for Backroads Revival">
+                <source 
+                  src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" 
+                  type="audio/mpeg">
+                <p>Your browser doesn't support audio playback. <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" download>Download the track</a> instead.</p>
+              </audio>
+            </div>
+          </div>
+          
+          <div class="audio-cta">
+            <p>Stream our complete discography on your favorite platform</p>
+            <div class="streaming-links">
+              <a href="https://open.spotify.com" class="streaming-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                <span>Spotify</span>
+              </a>
+              <a href="https://music.apple.com" class="streaming-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i>
+                <span>Apple Music</span>
+              </a>
+              <a href="https://youtube.com" class="streaming-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                <span>YouTube Music</span>
+              </a>
+              <a href="https://music.amazon.com" class="streaming-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-amazon" aria-hidden="true"></i>
+                <span>Amazon Music</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Site Footer -->
+  <footer class="site-footer" id="contact" role="contentinfo">
+    <!-- Footer Background Image -->
+    <div class="footer-background">
+      <picture>
+        <source 
+          srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=800&fit=crop&q=80&fm=avif"
+          type="image/avif">
+        <source 
+          srcset="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=800&fit=crop&q=80&fm=webp"
+          type="image/webp">
+        <img 
+          src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1920&h=800&fit=crop&q=80" 
+          alt=""
+          width="1920"
+          height="800"
+          loading="lazy"
+          decoding="async">
+      </picture>
+    </div>
+    
+    <!-- Footer Overlay -->
+    <div class="footer-overlay" aria-hidden="true"></div>
+    
+    <div class="footer-container">
+      <div class="footer-main">
+        <!-- Brand Section -->
+        <div class="footer-brand">
+          <div class="footer-logo">Whiskey Ridge</div>
+          <p class="footer-tagline">Country Rock from Nashville</p>
+          <div class="social-links">
+            <a href="https://facebook.com/whiskeyridgeband" class="social-link" aria-label="Follow us on Facebook" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://instagram.com/whiskeyridgeband" class="social-link" aria-label="Follow us on Instagram" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/whiskeyridge" class="social-link" aria-label="Follow us on Twitter" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="https://youtube.com/@whiskeyridgeband" class="social-link" aria-label="Subscribe on YouTube" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://open.spotify.com/artist/whiskeyridge" class="social-link" aria-label="Listen on Spotify" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+            </a>
+            <a href="https://tiktok.com/@whiskeyridgeband" class="social-link" aria-label="Follow us on TikTok" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Newsletter Signup -->
+        <div class="footer-newsletter">
+          <h3>Join Our Mailing List</h3>
+          <p>Get the latest updates on new releases, tour dates, and exclusive content</p>
+          <form class="newsletter-form" aria-label="Newsletter signup form">
+            <input 
+              type="email" 
+              class="newsletter-input" 
+              placeholder="Enter your email" 
+              required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-submit">
+              <span>Subscribe</span>
+            </button>
+          </form>
+        </div>
+        
+        <!-- Navigation Links -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#about"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> About</a></li>
+              <li><a href="#tour"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Tour Dates</a></li>
+              <li><a href="#music"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Music</a></li>
+              <li><a href="#videos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Videos</a></li>
+              <li><a href="#news"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> News</a></li>
+              <li><a href="#listen"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Listen</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-section">
+            <h3>Connect</h3>
+            <ul class="footer-links">
+              <li><a href="#newsletter"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Newsletter</a></li>
+              <li><a href="#booking"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Booking</a></li>
+              <li><a href="#press"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Press Kit</a></li>
+              <li><a href="#merch"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Merch Store</a></li>
+              <li><a href="#fan-club"><i class="fa-solid fa-star" aria-hidden="true"></i> Fan Club</a></li>
+              <li><a href="#contact"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contact</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-section">
+            <h3>Contact Info</h3>
+            <div class="footer-contact">
+              <div class="contact-item">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <div>
+                  <div>Nashville, TN</div>
+                  <div>United States</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <div>
+                  <a href="mailto:info@whiskeyridge.com">info@whiskeyridge.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <div>
+                  <a href="tel:+16151234567">+1 (615) 123-4567</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                <div>
+                  <div>For Booking Inquiries:</div>
+                  <a href="mailto:booking@whiskeyridge.com">booking@whiskeyridge.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Whiskey Ridge. All rights reserved. | Designed by <strong>HC Web Labs</strong></p>
+        <div class="footer-legal">
+          <a href="#privacy">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
+          <a href="#terms">Terms of Service</a>
+          <span aria-hidden="true">•</span>
+          <a href="#cookies">Cookie Policy</a>
+          <span aria-hidden="true">•</span>
+          <a href="#accessibility">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" aria-label="Scroll to top" type="button">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+  
+  <!-- JavaScript Module -->
+  <script type="module">
+    // ==========================================
+    // MOBILE NAVIGATION TOGGLE
+    // ==========================================
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.querySelector('.main-nav');
+    
+    navToggle?.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      mainNav?.classList.toggle('active');
+      
+      // Update icon
+      const icon = navToggle.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+      }
+    });
+    
+    // Close mobile nav when clicking a link
+    mainNav?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+        navToggle?.setAttribute('aria-expanded', 'false');
+        const icon = navToggle?.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-times');
+        }
+      });
+    });
+    
+    // ==========================================
+    // HERO BACKGROUND VIDEO MANAGEMENT
+    // ==========================================
+    const heroVideo = document.querySelector('.hero-background-video');
+    const heroSection = document.querySelector('.hero-section');
+    
+    if (heroVideo) {
+      // Ensure video plays (some browsers need this)
+      heroVideo.play().catch(error => {
+        console.log('Video autoplay prevented:', error);
+        // Fallback to image is already in place via HTML
+      });
+      
+      // Pause video when scrolled past hero (performance optimization)
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      }, {
+        threshold: 0.25
+      });
+      
+      if (heroSection) {
+        heroObserver.observe(heroSection);
+      }
+      
+      // Handle video loading errors gracefully
+      heroVideo.addEventListener('error', () => {
+        console.log('Video failed to load, using fallback image');
+        heroVideo.style.display = 'none';
+        const fallbackImage = document.querySelector('.hero-background-image');
+        if (fallbackImage) {
+          fallbackImage.style.display = 'block';
+        }
+      });
+      
+      // Reduce video playback rate slightly for smoother performance
+      heroVideo.playbackRate = 0.85;
+    }
+    
+    // Subtle parallax effect on hero background
+    if (heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let ticking = false;
+      
+      const updateParallax = () => {
+        const scrolled = window.scrollY;
+        const heroHeight = heroSection.offsetHeight;
+        
+        if (scrolled < heroHeight) {
+          const heroBackground = document.querySelector('.hero-background');
+          if (heroBackground) {
+            const parallaxValue = scrolled * 0.5;
+            heroBackground.style.transform = `translateY(${parallaxValue}px) scale(1.1)`;
+          }
+        }
+        
+        ticking = false;
+      };
+      
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+    
+    // ==========================================
+    // HEADER SCROLL EFFECT
+    // ==========================================
+    const header = document.querySelector('.site-header');
+    let lastScroll = 0;
+    
+    const handleScroll = () => {
+      const currentScroll = window.scrollY;
+      
+      if (currentScroll > 100) {
+        header?.classList.add('scrolled');
+      } else {
+        header?.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    // ==========================================
+    // SCROLL TO TOP BUTTON
+    // ==========================================
+    const scrollToTopBtn = document.querySelector('.scroll-to-top');
+    
+    const handleScrollToTopVisibility = () => {
+      if (window.scrollY > 500) {
+        scrollToTopBtn?.classList.add('visible');
+      } else {
+        scrollToTopBtn?.classList.remove('visible');
+      }
+    };
+    
+    window.addEventListener('scroll', handleScrollToTopVisibility, { passive: true });
+    
+    scrollToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // ==========================================
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ==========================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#' || !href) return;
+        
+        const target = document.querySelector(href);
+        if (!target) return;
+        
+        e.preventDefault();
+        
+        // Calculate offset for fixed header
+        const headerHeight = header?.offsetHeight || 0;
+        const targetPosition = target.offsetTop - headerHeight;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+      });
+    });
+    
+    // ==========================================
+    // VIEW TRANSITIONS API (if supported)
+    // ==========================================
+    if ('startViewTransition' in document) {
+      // Add view transition support for future page navigation
+      console.log('View Transitions API supported');
+    }
+    
+    // ==========================================
+    // INTERSECTION OBSERVER FOR STATS ANIMATION
+    // ==========================================
+    const observerOptions = {
+      threshold: 0.5,
+      rootMargin: '0px'
+    };
+    
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const statNumbers = entry.target.querySelectorAll('.stat-number');
+          statNumbers.forEach(stat => {
+            const finalValue = parseInt(stat.textContent);
+            animateCounter(stat, finalValue);
+          });
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    const aboutStats = document.querySelector('.about-stats');
+    if (aboutStats) {
+      statsObserver.observe(aboutStats);
+    }
+    
+    function animateCounter(element, target) {
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+        }
+      }, 16);
+    }
+    
+    // ==========================================
+    // PREFERS-REDUCED-MOTION CHECK
+    // ==========================================
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    
+    if (prefersReducedMotion.matches) {
+      console.log('User prefers reduced motion - animations simplified');
+    }
+    
+    // ==========================================
+    // KEYBOARD ACCESSIBILITY ENHANCEMENTS
+    // ==========================================
+    // Skip to main content functionality
+    const skipLink = document.createElement('a');
+    skipLink.href = '#hero';
+    skipLink.textContent = 'Skip to main content';
+    skipLink.className = 'skip-link';
+    skipLink.style.cssText = `
+      position: absolute;
+      left: -9999px;
+      z-index: 999;
+      padding: 1rem;
+      background: var(--color-accent-gold);
+      color: var(--color-bg-dark);
+      text-decoration: none;
+      font-weight: bold;
+    `;
+    skipLink.addEventListener('focus', () => {
+      skipLink.style.left = '0';
+    });
+    skipLink.addEventListener('blur', () => {
+      skipLink.style.left = '-9999px';
+    });
+    document.body.prepend(skipLink);
+    
+    // ==========================================
+    // PERFORMANCE MONITORING
+    // ==========================================
+    if ('PerformanceObserver' in window) {
+      // Monitor Largest Contentful Paint
+      const lcpObserver = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const lastEntry = entries[entries.length - 1];
+        console.log('LCP:', lastEntry.renderTime || lastEntry.loadTime);
+      });
+      
+      try {
+        lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {
+        console.log('LCP observation not supported');
+      }
+      
+      // Monitor Cumulative Layout Shift
+      let clsValue = 0;
+      const clsObserver = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) {
+            clsValue += entry.value;
+          }
+        }
+        console.log('CLS:', clsValue);
+      });
+      
+      try {
+        clsObserver.observe({ type: 'layout-shift', buffered: true });
+      } catch (e) {
+        console.log('CLS observation not supported');
+      }
+    }
+    
+    // ==========================================
+    // VIDEO CARD INTERACTIONS
+    // ==========================================
+    const videoCards = document.querySelectorAll('.video-card');
+    
+    videoCards.forEach(card => {
+      const handleVideoClick = () => {
+        const videoTitle = card.querySelector('h3')?.textContent;
+        console.log(`Video clicked: ${videoTitle}`);
+        // In production, this would open a modal or navigate to video page
+        alert(`Opening video: ${videoTitle}\n\nIn production, this would open a video player or navigate to the video page.`);
+      };
+      
+      card.addEventListener('click', handleVideoClick);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleVideoClick();
+        }
+      });
+    });
+    
+    // ==========================================
+    // GALLERY INTERACTIONS
+    // ==========================================
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    galleryItems.forEach(item => {
+      const handleGalleryClick = () => {
+        const caption = item.querySelector('.gallery-caption')?.textContent;
+        const img = item.querySelector('img');
+        const imgSrc = img?.src;
+        const imgAlt = img?.alt;
+        
+        console.log(`Gallery image clicked: ${caption}`);
+        // In production, this would open a lightbox/modal
+        alert(`Viewing: ${caption}\n\n${imgAlt}\n\nIn production, this would open a full-screen lightbox viewer.`);
+      };
+      
+      item.addEventListener('click', handleGalleryClick);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleGalleryClick();
+        }
+      });
+    });
+    
+    // ==========================================
+    // LAZY LOADING OPTIMIZATION
+    // ==========================================
+    // Modern browsers support native lazy loading, but we can add
+    // intersection observer for additional control if needed
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            // Image will load automatically with loading="lazy"
+            // This observer is mainly for analytics or additional effects
+            img.classList.add('loaded');
+            imageObserver.unobserve(img);
+          }
+        });
+      }, {
+        rootMargin: '50px'
+      });
+      
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        imageObserver.observe(img);
+      });
+    }
+    
+    // ==========================================
+    // VIDEO PLAYER ENHANCEMENTS
+    // ==========================================
+    const featuredVideo = document.querySelector('.video-player video');
+    
+    if (featuredVideo) {
+      // Pause video when not in viewport (performance optimization)
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting && !featuredVideo.paused) {
+            featuredVideo.pause();
+          }
+        });
+      }, {
+        threshold: 0.5
+      });
+      
+      videoObserver.observe(featuredVideo);
+      
+      // Log video interactions for analytics
+      featuredVideo.addEventListener('play', () => {
+        console.log('Video started playing');
+      });
+      
+      featuredVideo.addEventListener('pause', () => {
+        console.log('Video paused');
+      });
+      
+      featuredVideo.addEventListener('ended', () => {
+        console.log('Video finished');
+      });
+    }
+    
+    // ==========================================
+    // OPTIONAL SOUND EFFECTS (User-Initiated)
+    // ==========================================
+    const soundToggle = document.getElementById('soundToggle');
+    let soundEnabled = false;
+    
+    // Create audio context for subtle sound effects
+    const createAudioContext = () => {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Function to play a subtle guitar strum sound effect
+      const playGuitarStrum = () => {
+        if (!soundEnabled) return;
+        
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(220, audioContext.currentTime); // A3 note
+        oscillator.frequency.exponentialRampToValueAtTime(110, audioContext.currentTime + 0.3);
+        
+        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.3);
+      };
+      
+      // Function to play a subtle click sound
+      const playClick = () => {
+        if (!soundEnabled) return;
+        
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.type = 'sine';
+        oscillator.frequency.value = 800;
+        
+        gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.05);
+      };
+      
+      return { playGuitarStrum, playClick };
+    };
+    
+    let soundEffects = null;
+    
+    // Sound toggle functionality
+    if (soundToggle) {
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', soundEnabled);
+        
+        const icon = soundToggle.querySelector('i');
+        const text = soundToggle.querySelector('.sound-toggle-text');
+        
+        if (soundEnabled) {
+          // Initialize audio context on first user interaction
+          if (!soundEffects) {
+            soundEffects = createAudioContext();
+          }
+          
+          icon.className = 'fa-solid fa-volume-high';
+          text.textContent = 'Sound On';
+          
+          // Play activation sound
+          soundEffects.playGuitarStrum();
+          
+          // Add hover sound effects to buttons
+          document.querySelectorAll('.btn, .social-link, .music-link, .streaming-link').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+              if (soundEnabled) soundEffects.playClick();
+            });
+          });
+          
+          console.log('🎸 Sound effects enabled - subtle guitar strum and click sounds on hover');
+        } else {
+          icon.className = 'fa-solid fa-volume-xmark';
+          text.textContent = 'Enable Sound';
+          console.log('🔇 Sound effects disabled');
+        }
+      });
+    }
+    
+    // ==========================================
+    // NEWSLETTER FORM HANDLING
+    // ==========================================
+    const newsletterForm = document.querySelector('.newsletter-form');
+    
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const emailInput = newsletterForm.querySelector('.newsletter-input');
+        const submitButton = newsletterForm.querySelector('.newsletter-submit');
+        const email = emailInput.value;
+        
+        // Basic email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!emailRegex.test(email)) {
+          emailInput.style.borderColor = 'var(--color-accent-gold)';
+          emailInput.focus();
+          
+          // Create error message if it doesn't exist
+          let errorMsg = newsletterForm.querySelector('.error-message');
+          if (!errorMsg) {
+            errorMsg = document.createElement('p');
+            errorMsg.className = 'error-message';
+            errorMsg.style.cssText = 'color: var(--color-accent-gold); font-size: 0.875rem; margin-top: 0.5rem;';
+            errorMsg.setAttribute('role', 'alert');
+            newsletterForm.appendChild(errorMsg);
+          }
+          errorMsg.textContent = 'Please enter a valid email address';
+          
+          setTimeout(() => {
+            emailInput.style.borderColor = '';
+            if (errorMsg) errorMsg.remove();
+          }, 3000);
+          
+          return;
+        }
+        
+        // Disable button and show loading state
+        submitButton.disabled = true;
+        submitButton.textContent = 'Subscribing...';
+        
+        // Simulate API call (in production, this would be a real API endpoint)
+        setTimeout(() => {
+          // Success state
+          submitButton.textContent = '✓ Subscribed!';
+          submitButton.style.background = 'var(--color-accent-cyan)';
+          emailInput.value = '';
+          
+          // Create success message
+          const successMsg = document.createElement('p');
+          successMsg.style.cssText = 'color: var(--color-accent-cyan); font-size: 0.875rem; margin-top: 0.5rem;';
+          successMsg.setAttribute('role', 'status');
+          successMsg.textContent = `Thanks for subscribing! Check your email at ${email}`;
+          newsletterForm.appendChild(successMsg);
+          
+          console.log('Newsletter subscription:', email);
+          
+          // Reset after 3 seconds
+          setTimeout(() => {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Subscribe';
+            submitButton.style.background = '';
+            successMsg.remove();
+          }, 3000);
+        }, 1000);
+      });
+    }
+    
+    console.log('%c🎸 Whiskey Ridge Website', 'font-size: 20px; font-weight: bold; color: #ff8c32;');
+    console.log('%cBuilt by HC Web Labs', 'font-style: italic; color: #888;');
+    console.log('%c✨ Features: Hero Video, Images, Videos, Gallery, Audio Player, News, Performance Optimized', 'color: #999;');
+  </script>
+  
+  </div><!-- End .page-wrapper -->
+  
+</body>
+</html>
